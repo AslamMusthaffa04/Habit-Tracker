@@ -1,0 +1,174 @@
+HABIT TRACKER — SAMPLE PROGRAM OUTPUT
+(Flask server run locally on port 5050, seeded with 2 habits + checkins)
+
+=== GET /api/habits ===
+[
+  {
+    "checked_in_today": false,
+    "current_streak": 1,
+    "frequency": "daily",
+    "id": 2,
+    "longest_streak": 1,
+    "name": "Morning workout",
+    "total_checkins": 3
+  },
+  {
+    "checked_in_today": true,
+    "current_streak": 9,
+    "frequency": "daily",
+    "id": 1,
+    "longest_streak": 9,
+    "name": "Read 20 pages",
+    "total_checkins": 9
+  }
+]
+
+
+=== GET /api/habits/1/stats (Read 20 pages) ===
+{
+  "completion_rate": 1.0,
+  "current_streak": 9,
+  "habit": {
+    "frequency": "daily",
+    "id": 1,
+    "name": "Read 20 pages"
+  },
+  "history": [
+    {
+      "date": "2026-07-08",
+      "done": 0
+    },
+    {
+      "date": "2026-07-09",
+      "done": 0
+    },
+    {
+      "date": "2026-07-10",
+      "done": 0
+    },
+    {
+      "date": "2026-07-11",
+      "done": 0
+    },
+    {
+      "date": "2026-07-12",
+      "done": 0
+    },
+    {
+      "date": "2026-07-13",
+      "done": 0
+    },
+    {
+      "date": "2026-07-14",
+      "done": 0
+    },
+    {
+      "date": "2026-07-15",
+      "done": 0
+    },
+    {
+      "date": "2026-07-16",
+      "done": 0
+    },
+    {
+      "date": "2026-07-17",
+      "done": 0
+    },
+    {
+      "date": "2026-07-18",
+      "done": 0
+    },
+    {
+      "date": "2026-07-19",
+      "done": 0
+    },
+    {
+      "date": "2026-07-20",
+      "done": 0
+    },
+    {
+      "date": "2026-07-21",
+      "done": 0
+    },
+    {
+      "date": "2026-07-22",
+      "done": 0
+    },
+    {
+      "date": "2026-07-23",
+      "done": 0
+    },
+    {
+      "date": "2026-07-24",
+      "done": 0
+    },
+    {
+      "date": "2026-07-25",
+      "done": 0
+    },
+    {
+      "date": "2026-07-26",
+      "done": 0
+    },
+    {
+      "date": "2026-07-27",
+      "done": 0
+    },
+    {
+      "date": "2026-07-28",
+      "done": 0
+    },
+    {
+      "date": "2026-07-29",
+      "done": 1
+    },
+    {
+      "date": "2026-07-30",
+      "done": 1
+    },
+    {
+      "date": "2026-07-31",
+      "done": 1
+    },
+    {
+      "date": "2026-08-01",
+      "done": 1
+    },
+    {
+      "date": "2026-08-02",
+      "done": 1
+    },
+    {
+      "date": "2026-08-03",
+      "done": 1
+    },
+    {
+      "date": "2026-08-04",
+      "done": 1
+    },
+    {
+      "date": "2026-08-05",
+      "done": 1
+    },
+    {
+      "date": "2026-08-06",
+      "done": 1
+    }
+  ],
+  "longest_streak": 9
+}
+
+
+=== GET /api/habits/1/suggestions (AI coaching - bonus) ===
+{
+  "habit": "Read 20 pages",
+  "suggestion": "9-day streak on 'Read 20 pages'! You're building real momentum \u2014 consider a small reward to reinforce it."
+}
+
+
+=== GET /api/habits/2/suggestions (AI coaching - bonus) ===
+{
+  "habit": "Morning workout",
+  "suggestion": "Good start on 'Morning workout'. Habits become automatic around day 21 \u2014 keep the streak alive one more day."
+}
+

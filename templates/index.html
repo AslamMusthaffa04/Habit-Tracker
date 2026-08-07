@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Habit Tracker</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🔥 Habit Tracker</h1>
+      <p class="subtitle">Track daily habits · progress charts · streaks</p>
+    </header>
+
+    <section class="add-habit">
+      <input id="habitName" placeholder="New habit, e.g. Read 20 pages" />
+      <select id="habitFreq">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+      </select>
+      <button onclick="createHabit()">Add Habit</button>
+    </section>
+
+    <section id="habitList" class="habit-list"></section>
+
+    <section class="dashboard-card">
+      <h2 class="card-title">📈 Statistics</h2>
+      <div class="stat-grid">
+        <div class="stat-tile tile-blue">
+          <span id="statTotal">0</span>
+          <label>Total Habits</label>
+        </div>
+        <div class="stat-tile tile-green">
+          <span id="statDoneToday">0</span>
+          <label>Done Today</label>
+        </div>
+        <div class="stat-tile tile-orange">
+          <span id="statBestStreak">0</span>
+          <label>Best Streak</label>
+        </div>
+        <div class="stat-tile tile-pink">
+          <span id="statWeek">0%</span>
+          <label>This Week</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-card">
+      <h2 class="card-title">🔥 Weekly Heatmap</h2>
+      <div id="heatmap" class="heatmap-grid"></div>
+    </section>
+
+    <section id="detail" class="detail hidden">
+      <div class="detail-header">
+        <h2 id="detailName"></h2>
+        <button onclick="closeDetail()">✕ close</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><span id="currentStreak">0</span><label>Current streak</label></div>
+        <div class="stat-box"><span id="longestStreak">0</span><label>Longest streak</label></div>
+        <div class="stat-box"><span id="completionRate">0%</span><label>Completion rate</label></div>
+      </div>
+      <canvas id="progressChart" height="90"></canvas>
+      <div class="suggestion" id="suggestionBox">AI coaching tip will appear here…</div>
+    </section>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
